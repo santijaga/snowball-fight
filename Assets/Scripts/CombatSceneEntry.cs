@@ -2,52 +2,32 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public sealed class CombatSceneEntry : MonoBehaviour
+public class PartyEntry : MonoBehaviour
 {
-    private static readonly EquipmentSlot[] EquipmentSlots =
-        (EquipmentSlot[])Enum.GetValues(typeof(EquipmentSlot));
-
-    private IReadOnlyList<PartyMember> members;
+    private IReadOnlyList<PartyMember> members = Array.Empty<PartyMember>();
 
     private void Awake()
     {
-        if (SessionStateService.Instance != null && SessionStateService.Instance.TryConsumeCombatTransition(gameObject.scene))
-        {
-            members = PartyService.Instance?.Members;
-        }
+        members = PartyService.Instance.Members;
     }
 
     private void OnGUI()
     {
-        GUILayout.BeginArea(new Rect(12, 12, Mathf.Min(440, Screen.width - 24), Screen.height - 24));
-        GUILayout.BeginVertical(GUI.skin.box);
-
-        if (members == null)
+        GUILayout.BeginArea(new Rect(12, 12, 440, Screen.height - 24));
+        foreach (PartyMember member in members)
         {
-            GUILayout.Label("No active encounter.");
-        }
-        else
-        {
-            GUILayout.Label("Combat party");
+            GUILayout.Label($"{member.Name} | HP {member.CurrentHealth}/{member.MaximumHealth}"
+                + $" | MP {member.CurrentMana}/{member.MaximumMana}");
 
-            foreach (PartyMember member in members)
+            foreach (EquipmentSlot slot in Enum.GetValues(typeof(EquipmentSlot)))
             {
-                GUILayout.Label($"{member.Name}  |  HP {member.CurrentHealth}/{member.MaximumHealth}"
-                    + $"  |  MP {member.CurrentMana}/{member.MaximumMana}");
-
-                foreach (EquipmentSlot slot in EquipmentSlots)
+                ItemDefinition item = member.GetEquipment(slot);
+                if (item != null)
                 {
-                    ItemDefinition item = member.GetEquipment(slot);
-
-                    if (item != null)
-                    {
-                        GUILayout.Label($"  {slot}: {GameLocalization.Text(item.NameKey)}");
-                    }
+                    GUILayout.Label($" {slot}: {GameLocalization.Text(item.NameKey)}");
                 }
             }
         }
-
-        GUILayout.EndVertical();
         GUILayout.EndArea();
     }
 }

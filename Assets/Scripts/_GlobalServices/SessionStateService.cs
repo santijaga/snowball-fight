@@ -138,22 +138,16 @@ public sealed class SessionStateService : MonoBehaviour
         ClearPendingTransition();
     }
 
-    public void SetCombatDestination(MonoBehaviour owner, string scenePath)
+    public void SetCombatDestination(string scenePath)
     {
-        if (!transitionInProgress || transitionOwner != owner)
-        {
-            throw new InvalidOperationException("Only the active transition owner can set the combat destination.");
-        }
-
         TargetScene = scenePath;
         combatPending = true;
     }
 
     public bool TryConsumeCombatTransition(Scene scene)
     {
-        if (!combatPending || !string.Equals(TargetScene, scene.path, StringComparison.OrdinalIgnoreCase))
+        if(!combatPending)
         {
-
             return false;
         }
 
