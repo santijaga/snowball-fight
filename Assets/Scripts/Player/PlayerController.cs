@@ -19,6 +19,7 @@ public sealed class PlayerController : MonoBehaviour
     private int pendingSwitchOffset;
 
     public Character ActiveCharacter => formation != null ? formation.ActiveCharacter : null;
+    public event Action<Vector2> EncounterStepComplete;
     public event Action<Vector2> StepComplete;
 
     private bool CanControl => isActiveAndEnabled && formation != null && formation.isActiveAndEnabled
@@ -76,6 +77,8 @@ public sealed class PlayerController : MonoBehaviour
     {
         if (isActiveAndEnabled)
         {
+            // Encounters get first refusal when a room exit shares the destination cell.
+            EncounterStepComplete?.Invoke(position);
             StepComplete?.Invoke(position);
         }
     }

@@ -178,7 +178,7 @@ PrefabInstance:
       objectReference: {fileID: 1877171183}
     - target: {fileID: 494095432384720146, guid: 49cf8eee63170b84b8a5188dc727bbf9, type: 3}
       propertyPath: isLocked
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 494095432384720146, guid: 49cf8eee63170b84b8a5188dc727bbf9, type: 3}
       propertyPath: unlockItem
@@ -194,11 +194,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 494095432384720146, guid: 49cf8eee63170b84b8a5188dc727bbf9, type: 3}
       propertyPath: showLockedDialog
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 494095432384720146, guid: 49cf8eee63170b84b8a5188dc727bbf9, type: 3}
       propertyPath: showUnlockDialog
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 494095432384720146, guid: 49cf8eee63170b84b8a5188dc727bbf9, type: 3}
       propertyPath: consumeUnlockItem
@@ -208,6 +208,10 @@ PrefabInstance:
       propertyPath: lockedDialogService
       value: 
       objectReference: {fileID: 1858666371}
+    - target: {fileID: 494095432384720146, guid: 49cf8eee63170b84b8a5188dc727bbf9, type: 3}
+      propertyPath: resetOpenOnSceneReload
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 889516655689781766, guid: 49cf8eee63170b84b8a5188dc727bbf9, type: 3}
       propertyPath: m_Name
       value: Door North West
@@ -422,6 +426,18 @@ PrefabInstance:
     - target: {fileID: 6938825962294407604, guid: 196ca52c16cb1f745bddfe2ecb95ce74, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4257641677678412001, guid: 196ca52c16cb1f745bddfe2ecb95ce74, type: 3}
+      propertyPath: player
+      value:
+      objectReference: {fileID: 7192671926145491611}
+    - target: {fileID: 4257641677678412001, guid: 196ca52c16cb1f745bddfe2ecb95ce74, type: 3}
+      propertyPath: transitionScreen
+      value:
+      objectReference: {fileID: 7292645526498662729}
+    - target: {fileID: 4257641677678412001, guid: 196ca52c16cb1f745bddfe2ecb95ce74, type: 3}
+      propertyPath: traceTransition
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -705,6 +721,10 @@ PrefabInstance:
       propertyPath: transitionScreen
       value: 
       objectReference: {fileID: 7292645526498662729}
+    - target: {fileID: 11400000, guid: f7ffeb896cd84b6d973b2afe7934d1c3, type: 3}
+      propertyPath: traceTransition
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -864,6 +884,18 @@ PrefabInstance:
     - target: {fileID: 6938825962294407604, guid: 196ca52c16cb1f745bddfe2ecb95ce74, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4257641677678412001, guid: 196ca52c16cb1f745bddfe2ecb95ce74, type: 3}
+      propertyPath: player
+      value:
+      objectReference: {fileID: 7192671926145491611}
+    - target: {fileID: 4257641677678412001, guid: 196ca52c16cb1f745bddfe2ecb95ce74, type: 3}
+      propertyPath: transitionScreen
+      value:
+      objectReference: {fileID: 7292645526498662729}
+    - target: {fileID: 4257641677678412001, guid: 196ca52c16cb1f745bddfe2ecb95ce74, type: 3}
+      propertyPath: traceTransition
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

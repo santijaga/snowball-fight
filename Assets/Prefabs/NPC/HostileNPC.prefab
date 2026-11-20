@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 6938825962294407604}
   - component: {fileID: 2537795721752407092}
   - component: {fileID: 7364465142876718628}
+  - component: {fileID: 4257641677678412001}
   m_Layer: 12
   m_Name: HostileNPC
   m_TagString: Untagged
@@ -199,3 +200,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9, y: 0.9}
   m_EdgeRadius: 0
+--- !u!114 &4257641677678412001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3198106970456580537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10fc33bc6ed94ea8b99bd1629a86ed80, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::HostileNpcEncounter
+  combatScenePath: Assets/Scenes/Combat Test/Cathedral_Combat_Scene.unity
+  player: {fileID: 0}
+  transitionScreen: {fileID: 0}
+  cancelWindow: 1.5
+  traceTransition: 0

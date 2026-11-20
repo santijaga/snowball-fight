@@ -17,6 +17,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Cathedral_Center_Room.unity
     guid: 72cd56d1350fc1f40aacb07644066bf4
+  - enabled: 1
+    path: Assets/Scenes/Combat Test/Cathedral_Combat_Center.unity
+    guid: 8f3933adedfbe8b4d96a72583fb261b8
+  - enabled: 1
+    path: Assets/Scenes/Combat Test/Cathedral_Combat_Scene.unity
+    guid: 1495b24dfe044574f93398c1cba98cc2
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: f47bd6e0e56a56e43969aea60a9dfaa9, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

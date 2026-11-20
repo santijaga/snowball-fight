@@ -35,8 +35,9 @@ public sealed class SessionStateService : MonoBehaviour
         }
     }
 
-    private TransitionPoint transitionOwner;
+    private MonoBehaviour transitionOwner;
     private bool transitionInProgress;
+    private bool combatPending;
     private string savedPreviousSceneName;
     private string savedPreviousSceneId;
     private string savedSourceTransitionId;
@@ -91,7 +92,7 @@ public sealed class SessionStateService : MonoBehaviour
         ClearPendingTransition();
     }
 
-    public bool TryBeginTransition(TransitionPoint owner)
+    public bool TryBeginTransition(MonoBehaviour owner)
     {
         if (!isActiveAndEnabled || owner == null || transitionInProgress)
         {
@@ -123,7 +124,7 @@ public sealed class SessionStateService : MonoBehaviour
         TargetTransitionId = targetId;
     }
 
-    public void CancelTransition(TransitionPoint owner)
+    public void CancelTransition(MonoBehaviour owner)
     {
         if (!transitionInProgress || transitionOwner != owner)
         {
@@ -137,9 +138,33 @@ public sealed class SessionStateService : MonoBehaviour
         ClearPendingTransition();
     }
 
+    public void SetCombatDestination(MonoBehaviour owner, string scenePath)
+    {
+        if (!transitionInProgress || transitionOwner != owner)
+        {
+            throw new InvalidOperationException("Only the active transition owner can set the combat destination.");
+        }
+
+        TargetScene = scenePath;
+        combatPending = true;
+    }
+
+    public bool TryConsumeCombatTransition(Scene scene)
+    {
+        if (!combatPending || !string.Equals(TargetScene, scene.path, StringComparison.OrdinalIgnoreCase))
+        {
+
+            return false;
+        }
+
+        ClearPendingTransition();
+
+        return true;
+    }
+
     public void InitializePlayer(GameObject player)
     {
-        if (!isActiveAndEnabled)
+        if (!isActiveAndEnabled || combatPending)
         {
 
             return;
@@ -251,6 +276,7 @@ public sealed class SessionStateService : MonoBehaviour
         TargetTransitionId = null;
         transitionOwner = null;
         transitionInProgress = false;
+        combatPending = false;
         savedPreviousSceneName = null;
         savedPreviousSceneId = null;
         savedSourceTransitionId = null;

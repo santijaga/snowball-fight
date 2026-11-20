@@ -15,6 +15,7 @@ public sealed class TransitionPoint : MonoBehaviour
     [SerializeField] private PlayerController player;
     [Tooltip("A component implementing ISceneTransitionScreen, such as SceneRevealScreen.")]
     [SerializeField] private MonoBehaviour transitionScreen;
+    [SerializeField] private bool traceTransition;
 
     private PlayerController subscribedPlayer;
     private SessionStateService activeSession;
@@ -77,8 +78,17 @@ public sealed class TransitionPoint : MonoBehaviour
 
         if (!activeSession.TryBeginTransition(this))
         {
+            if (traceTransition)
+            {
+                Debug.Log($"[Transition] Room {id}: request denied.", this);
+            }
 
             return;
+        }
+
+        if (traceTransition)
+        {
+            Debug.Log($"[Transition] Room {id}: request granted.", this);
         }
 
         transitioning = true;
@@ -147,6 +157,12 @@ public sealed class TransitionPoint : MonoBehaviour
         {
             activeSession.SetDestination(this, gameObject.scene.path, id, targetScene, targetId);
             loadRequested = true;
+
+            if (traceTransition)
+            {
+                Debug.Log($"[Transition] Room {id}: loading {targetScene}.", this);
+            }
+
             SceneManager.LoadScene(targetScene);
         }
         catch (Exception exception)
