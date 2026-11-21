@@ -1,6 +1,6 @@
 # Snowball Fight project handbook
 
-Updated: **2026-10-29**. Entry point for developers and the assistant. [Русская версия](../README.md).
+Updated: **2026-11-21**. Entry point for developers and the assistant. [Русская версия](../README.md).
 
 **Before analyzing or planning changes, read this README and the relevant topic pages. When changing code, assets, scenes, settings, or working rules, update the affected pages and catalogs in the same task and record the change in the [development log](../../../docs/devlog.md).** Include the date and verification status. The handbook does not replace inspecting current code and Inspector settings. Keep the Russian and English editions synchronized; identifiers, asset paths, configuration details, and verification claims must agree.
 
@@ -18,7 +18,7 @@ Updated: **2026-10-29**. Entry point for developers and the assistant. [Русс
 
 ## Quick context
 
-This is a Unity 2D project with grid-based exploration and RPG data. The directory name does not imply that a multiplayer snowball battle exists: the current project code implements movement, the party, interactions, dialogue, items, equipment, and menus. Combat, a turn-order timeline, effects, disk saves, and automatic leveling are not implemented.
+This is a Unity 2D project with grid-based exploration and RPG data. The directory name does not imply that a multiplayer snowball battle exists: the current project code implements movement, the party, interactions, dialogue, items, equipment, and menus. The combat test scene has an initiative timeline prototype. The full combat system, effects, disk saves, and automatic leveling are not implemented.
 
 The starting character is Darius, a level 1 Necromancer carrying Scythe. Shaya is a level 1 Hunter carrying Spear; she joins after her introduction in Cathedral_North_West_Room. The party supports up to three members. Player coordinates input and formation; physical bodies and graphics live in separate Character prefabs.
 

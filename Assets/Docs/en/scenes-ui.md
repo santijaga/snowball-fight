@@ -97,3 +97,9 @@ Manual checks for a new scene/screen: direct entry, transitions both ways, corre
 Change 2026-10-19: removed StatusStamina and renamed StatusSpeed to StatusAgility. Only the numeric part of the three stats uses rich text for color; other labels remain plain text. EquipmentStat0–5: HP, MP, strength, agility, intellect, damage; two rows of three, always white. GameText.json uses status.agility instead of status.speed; stat labels take only {0}. Generated tables require the normal localization import in Unity. Static source review only; Unity was not run.
 
 Update 2026-10-29: Build Settings contains four cathedral scenes, with Cathedral_Center first. The unused prototype animation set was removed; the Darius and Shaya sets remain. Obsolete references to deleted scenes and graphics were removed. Static searches by name and GUID were performed; Unity, import, builds, Play Mode, and tests were not run.
+
+## Initiative timeline — 2026-11-21
+
+Open `Cathedral_Combat_Scene` directly. The Initiative panel in the upper right shows the current tick, active combatant, remaining steps, and scheduled ticks. `Standard` and `Cascade` reset the queue and select a roster. `Advance` activates the nearest combatant. `Normal turn` and `Wait` return them to the queue. After a turn, the queue stays visible until the next `Advance` so the displacements can be inspected.
+
+On `CombatInitiative` in the Inspector, configure each scenario participant's name, agility and side, and the seed for equal priorities. The scenarios use their own data. For manual verification, select `Cascade`, then `Advance` and `Wait`. At tick 40, expect remaining positions of +20, +21 and +22 for Darius, Shaya and Guardian. With Darius set to agility 99 in `Standard`, `Advance` → `Wait` should return him to +1. Static inspection only. Unity and Play Mode were not run.

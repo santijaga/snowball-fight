@@ -352,3 +352,7 @@ Update 2026-10-29: Build Settings contains four cathedral scenes, with Cathedral
 ## 2026-11-20 — PartyEntry
 
 Both Combat Test scenes use `Assets/Prefabs/PartyEntry.prefab`, whose script GUID points to `Assets/Scripts/PartyEntry.cs` (class CombatSceneEntry). CombatSceneEntry.cs declares PartyEntry. Names and GUIDs match the public project. Of the two scenes, only Cathedral_Combat_Scene is included in Build Settings. Verified from files only. Unity was not run.
+
+## Initiative timeline — 2026-11-21
+
+In `Assets/Scenes/Combat Test/Cathedral_Combat_Scene.unity` the `CombatInitiative` object has a `CombatInitiativeView` with Standard and Cascade rosters. The Initiative panel uses the existing `CombatInitiative.uxml`, `MenuStyles.uss` and `PanelSettings`. References were checked statically. The scene was not run in Unity.

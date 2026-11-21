@@ -352,3 +352,7 @@ Player — координатор группы; Characters — тела учас
 ## 2026-11-20 — PartyEntry
 
 Префаб `Assets/Prefabs/PartyEntry.prefab` используется в обеих сценах Combat Test и ссылается по GUID на `Assets/Scripts/PartyEntry.cs` (класс CombatSceneEntry). Файл CombatSceneEntry.cs содержит класс PartyEntry. Имена и GUID перенесены из публичной версии. В Build Settings из этих двух сцен включена Cathedral_Combat_Scene. Сверено по файлам, без запуска Unity.
+
+## Шкала инициативы — 2026-11-21
+
+В `Assets/Scenes/Combat Test/Cathedral_Combat_Scene.unity` объект `CombatInitiative` содержит `CombatInitiativeView` с наборами Standard и Cascade. Панель Initiative использует существующие `CombatInitiative.uxml`, `MenuStyles.uss` и `PanelSettings`. Ссылки сверены статически. Сцена в Unity не запускалась.
