@@ -160,7 +160,7 @@ public sealed class TransitionPoint : MonoBehaviour
 
             if (traceTransition)
             {
-                Debug.Log($"[Transition] Room {id}: loading {targetScene}.", this);
+                Debug.Log($"[Transition] Room {id}: loading {targetScene}", this);
             }
 
             SceneManager.LoadScene(targetScene);

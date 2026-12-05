@@ -348,3 +348,11 @@ This catalog is a maintained snapshot, not a live editor database. Update both l
 Update 2026-10-20: stats are strength/agility/intellect (1–99); HP derives from current strength, MP from intellect. CharacterClassDefinition stores intellect/strength/agility for 99 levels; PartyMember/PartyService use CurrentAgility/SetCurrentAgility instead of Speed; stamina APIs were removed. Warrior, Hunter, and Necromancer retain strength/intellect tables and migrate speed to agility. Darius: 2/2/3, HP 5, MP 1, damage 9; Shaya: 3/5/2, HP 10, MP 0, damage 9 (strength/agility/intellect). Status shows current stats with number colors relative to base; equipment shows white current values. Combat and effects remain planned. Static source review only; Unity, import, builds, Play Mode, and tests were not run.
 
 Update 2026-10-29: Build Settings contains four cathedral scenes, with Cathedral_Center first. The unused prototype animation set was removed; the Darius and Shaya sets remain. Obsolete references to deleted scenes and graphics were removed. Static searches by name and GUID were performed; Unity, import, builds, Play Mode, and tests were not run.
+
+## 2026-11-20 — PartyEntry
+
+Both Combat Test scenes use `Assets/Prefabs/PartyEntry.prefab`, whose script GUID points to `Assets/Scripts/PartyEntry.cs` (class CombatSceneEntry). CombatSceneEntry.cs declares PartyEntry. Names and GUIDs match the public project. Of the two scenes, only Cathedral_Combat_Scene is included in Build Settings. Verified from files only. Unity was not run.
+
+## Initiative timeline — 2026-11-26
+
+In `Assets/Scenes/Combat Test/Cathedral_Combat_Scene.unity` the `CombatInitiative` object is a Canvas with an `Initiative Panel` child. The scene stores the `On Click()` references, panel layout, Standard and Cascade rosters, and an `EventSystem` with `InputSystemUIInputModule`. References were checked statically. The scene was not run in Unity.

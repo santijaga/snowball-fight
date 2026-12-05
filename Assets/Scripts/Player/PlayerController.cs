@@ -77,7 +77,6 @@ public sealed class PlayerController : MonoBehaviour
     {
         if (isActiveAndEnabled)
         {
-            // Encounters get first refusal when a room exit shares the destination cell.
             EncounterStepComplete?.Invoke(position);
             StepComplete?.Invoke(position);
         }

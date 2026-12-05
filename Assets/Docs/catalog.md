@@ -348,3 +348,11 @@ Player — координатор группы; Characters — тела учас
 Актуализация 2026-10-20: характеристики — сила/ловкость/интеллект (1–99); ОЗ от текущей силы, ОМ от интеллекта. CharacterClassDefinition хранит intellect/strength/agility на 99 уровней; PartyMember/PartyService используют CurrentAgility/SetCurrentAgility вместо Speed, API выносливости удалён. Warrior, Hunter, Necromancer сохраняют прежние таблицы силы/интеллекта, скорость перенесена в ловкость. Дариус: 2/2/3, ОЗ 5, ОМ 1, урон 9; Шая: 3/5/2, ОЗ 10, ОМ 0, урон 9 (сила/ловкость/интеллект). Статус показывает только текущие статы с цветом чисел относительно базы, снаряжение — белые текущие значения. Бой и эффекты остаются планами. Статический просмотр исходников; Unity, импорт, сборки, Play Mode и тесты не запускались.
 
 Актуализация 2026-10-29: в Build Settings четыре сцены собора, первая — Cathedral_Center. Удалён неиспользуемый набор анимаций прототипа; рабочие наборы Darius и Shaya сохранены. Устаревшие ссылки на удалённые сцены и графику исключены. Выполнен статический поиск по именам и GUID; Unity, импорт, сборки, Play Mode и тесты не запускались.
+
+## 2026-11-20 — PartyEntry
+
+Префаб `Assets/Prefabs/PartyEntry.prefab` используется в обеих сценах Combat Test и ссылается по GUID на `Assets/Scripts/PartyEntry.cs` (класс CombatSceneEntry). Файл CombatSceneEntry.cs содержит класс PartyEntry. Имена и GUID перенесены из публичной версии. В Build Settings из этих двух сцен включена Cathedral_Combat_Scene. Сверено по файлам, без запуска Unity.
+
+## Шкала инициативы — 2026-11-26
+
+В `Assets/Scenes/Combat Test/Cathedral_Combat_Scene.unity` объект `CombatInitiative` — Canvas с дочерним объектом `Initiative Panel`. В сцене хранятся ссылки `On Click()`, настройки панели, наборы Standard и Cascade и `EventSystem` с `InputSystemUIInputModule`. Ссылки сверены статически. Сцена в Unity не запускалась.
